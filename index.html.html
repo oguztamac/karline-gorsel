@@ -6,17 +6,12 @@
 <title>Karline Mobilya — AI Görsel Üretici</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg:#0d0c09;--bg2:#161410;--bg3:#1e1b14;--card:#1a1713;
-  --border:rgba(255,255,255,0.07);--gold:#c9a84c;--gold2:#e8c97a;
-  --gold-dim:rgba(201,168,76,0.12);--text:#f0ece2;--muted:#7a7468;
-}
+:root{--bg:#0d0c09;--bg2:#161410;--bg3:#1e1b14;--card:#1a1713;--border:rgba(255,255,255,0.07);--gold:#c9a84c;--gold2:#e8c97a;--gold-dim:rgba(201,168,76,0.12);--text:#f0ece2;--muted:#7a7468;}
 *{box-sizing:border-box;margin:0;padding:0;}
 body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
 @keyframes loadfill{0%{width:0%}70%{width:80%}100%{width:95%}}
-
 header{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 28px;height:62px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;}
 .logo{display:flex;align-items:center;gap:12px;}
 .lmark{width:34px;height:34px;background:var(--gold);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:17px;font-weight:900;color:#0d0c09;}
@@ -27,7 +22,6 @@ header{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 28p
 .dot{width:7px;height:7px;border-radius:50%;background:#4caf50;flex-shrink:0;}
 .dot.busy{background:var(--gold);animation:pulse 1s infinite;}
 .dot.err{background:#e53935;}
-
 .main{max-width:1100px;margin:0 auto;padding:32px 20px;display:grid;grid-template-columns:360px 1fr;gap:24px;}
 .panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:18px;}
 .ptitle{font-family:'Playfair Display',serif;font-size:18px;color:var(--gold2);}
@@ -51,7 +45,6 @@ input:checked+.tgls::before{transform:translateX(18px);background:var(--gold);}
 .gbtn:hover:not(:disabled){background:var(--gold2);}
 .gbtn:disabled{opacity:.4;cursor:not-allowed;}
 .divider{height:1px;background:var(--border);}
-
 .outpanel{display:flex;flex-direction:column;gap:18px;}
 .outh{display:flex;align-items:center;justify-content:space-between;}
 .outtitle{font-family:'Playfair Display',serif;font-size:18px;color:var(--gold2);}
@@ -64,7 +57,6 @@ input:checked+.tgls::before{transform:translateX(18px);background:var(--gold);}
 .ovbtn{padding:7px 14px;font-size:12px;font-weight:600;border-radius:6px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;}
 .dl{background:var(--gold);color:#0d0c09;}
 .vw{background:rgba(255,255,255,.15);color:white;}
-
 .empty{grid-column:1/-1;min-height:300px;background:var(--card);border:1px dashed rgba(201,168,76,.2);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;}
 .eico{font-size:44px;opacity:.3;}
 .etxt{font-size:13px;color:var(--muted);text-align:center;max-width:280px;line-height:1.6;}
@@ -73,24 +65,20 @@ input:checked+.tgls::before{transform:translateX(18px);background:var(--gold);}
 .lfill{height:100%;background:var(--gold);border-radius:2px;animation:loadfill 25s linear forwards;}
 .ltxt{font-size:13px;color:var(--muted);animation:pulse 1.5s infinite;}
 .errbox{grid-column:1/-1;background:rgba(229,57,53,.08);border:1px solid rgba(229,57,53,.25);border-radius:10px;padding:18px 20px;font-size:13px;color:#ff8a80;line-height:1.7;}
-
 .hsec{display:flex;flex-direction:column;gap:8px;}
 .hlbl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
 .hrow{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;}
 .hth{width:60px;min-width:60px;aspect-ratio:9/16;border-radius:6px;overflow:hidden;border:1px solid var(--border);cursor:pointer;transition:border-color .15s;flex-shrink:0;}
 .hth:hover{border-color:var(--gold);}
 .hth img{width:100%;height:100%;object-fit:cover;}
-
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:1000;align-items:center;justify-content:center;}
 .modal.open{display:flex;}
 .modal img{max-height:90vh;max-width:90vw;border-radius:10px;}
 .mx{position:absolute;top:18px;right:22px;font-size:26px;color:white;cursor:pointer;background:none;border:none;line-height:1;}
-
 @media(max-width:780px){.main{grid-template-columns:1fr;}.imgrid{grid-template-columns:1fr 1fr;}}
 </style>
 </head>
 <body>
-
 <header>
   <div class="logo">
     <div class="lmark">K</div>
@@ -104,14 +92,12 @@ input:checked+.tgls::before{transform:translateX(18px);background:var(--gold);}
     <div class="badge">✦ Flux AI</div>
   </div>
 </header>
-
 <div class="main">
   <div class="panel">
     <div>
       <div class="ptitle">Görsel Üret</div>
-      <div class="psub">Replicate Flux · Gerçek AI kalitesi</div>
+      <div class="psub">Cloudflare + Replicate Flux</div>
     </div>
-
     <div>
       <label>Görsel Türü</label>
       <select id="tur" onchange="onTur()">
@@ -122,19 +108,15 @@ input:checked+.tgls::before{transform:translateX(18px);background:var(--gold);}
         <option value="kurumsal">🏢 Kurumsal</option>
       </select>
     </div>
-
     <div>
       <label>Hızlı Seçim</label>
       <div class="presets" id="presets"></div>
     </div>
-
     <div class="divider"></div>
-
     <div>
       <label>Görsel Açıklaması</label>
       <textarea id="prompt" rows="4" placeholder="Ne görmek istiyorsunuz?"></textarea>
     </div>
-
     <div class="frow">
       <div>
         <label>Format</label>
@@ -155,7 +137,6 @@ input:checked+.tgls::before{transform:translateX(18px);background:var(--gold);}
         </select>
       </div>
     </div>
-
     <div class="trow">
       <div>
         <div style="font-size:13px;font-weight:500;color:var(--text)">Marka Bilgisi Ekle</div>
@@ -166,14 +147,11 @@ input:checked+.tgls::before{transform:translateX(18px);background:var(--gold);}
         <span class="tgls"></span>
       </label>
     </div>
-
     <button class="gbtn" id="gbtn" onclick="generate()">
       <span>✦</span> Görsel Üret
     </button>
-
-    <div style="font-size:11px;color:var(--muted);text-align:center">Görsel başına ~₺0.10 · Flux Schnell modeli</div>
+    <div style="font-size:11px;color:var(--muted);text-align:center">Görsel başına ~₺0.10 · Flux Schnell</div>
   </div>
-
   <div class="outpanel">
     <div class="outh">
       <div class="outtitle">Üretilen Görseller</div>
@@ -182,7 +160,7 @@ input:checked+.tgls::before{transform:translateX(18px);background:var(--gold);}
     <div class="imgrid" id="grid">
       <div class="empty">
         <div class="eico">🎨</div>
-        <div class="etxt">Sol panelden tür ve preset seçin,<br>"Görsel Üret" butonuna basın</div>
+        <div class="etxt">Sol panelden tür seçin ve<br>"Görsel Üret" butonuna basın</div>
       </div>
     </div>
     <div id="hsec" style="display:none" class="hsec">
@@ -191,14 +169,12 @@ input:checked+.tgls::before{transform:translateX(18px);background:var(--gold);}
     </div>
   </div>
 </div>
-
 <div class="modal" id="modal" onclick="closeModal()">
   <button class="mx" onclick="closeModal()">✕</button>
-  <img id="mimg" src="" alt="">
+  <img id="mimg" alt="">
 </div>
-
 <script>
-const TOKEN = "r8_dbosPC9BT3WvFpb8hTKmYI6rzrq28LE2TH7QX";
+const WORKER = "https://karline-api.oguz-tamac.workers.dev";
 let hist=[], total=0, activeP='';
 
 const PRESETS={
@@ -210,17 +186,17 @@ const PRESETS={
 };
 
 const TMPL={
-  ozel: p=>`${p} Turkish national holiday celebration poster design, Turkish flag red white crescent and star motifs, festive atmosphere with dramatic lighting`,
-  urun: p=>`${p} modern luxury furniture product showcase, elegant interior design, professional studio photography lighting, premium advertisement`,
-  atolye: p=>`carpentry workshop scene ${p}, craftsman working with wood, warm workshop lighting, sawdust particles, authentic artisan atmosphere`,
+  ozel: p=>`${p} Turkish national holiday celebration poster design, Turkish flag red white crescent star motifs, festive dramatic lighting`,
+  urun: p=>`${p} modern luxury furniture product showcase, elegant interior, professional studio lighting, premium advertisement`,
+  atolye: p=>`carpentry workshop ${p}, craftsman working with wood, warm workshop lighting, sawdust particles, artisan atmosphere`,
   kampanya: p=>`furniture store ${p} promotional poster, bold modern typography, vibrant eye-catching colors`,
-  kurumsal: p=>`furniture company ${p}, professional corporate brand imagery, modern architecture, quality craftsmanship`
+  kurumsal: p=>`furniture company ${p}, professional corporate brand imagery, modern quality craftsmanship`
 };
 
 function onTur(){
   const t=document.getElementById('tur').value;
   const pc=document.getElementById('presets');
-  pc.innerHTML='';
+  pc.replaceChildren();
   (PRESETS[t]||[]).forEach((p,i)=>{
     const b=document.createElement('button');
     b.className='preset'+(i===0?' on':'');
@@ -241,28 +217,63 @@ function rebuild(){
   const stil=document.getElementById('stil').value;
   const fn=TMPL[t]||(p=>p);
   let p=fn(activeP)+', '+stil+', ultra high quality, 4k, sharp details, no watermark';
-  if(marka) p+=', include subtle text "KARLİNE MOBİLYA" and "@karlinemobilya" at bottom of image';
+  if(marka) p+=', poster includes text "KARLİNE MOBİLYA" brand and "@karlinemobilya Karaman" at bottom';
   document.getElementById('prompt').value=p;
 }
 
-async function poll(id){
-  for(let i=0;i<60;i++){
-    await new Promise(r=>setTimeout(r,2000));
-    const r=await fetch(`https://api.replicate.com/v1/predictions/${id}`,{
-      headers:{Authorization:`Token ${TOKEN}`}
-    });
-    const d=await r.json();
-    if(d.status==='succeeded') return Array.isArray(d.output)?d.output:[d.output];
-    if(d.status==='failed'||d.status==='canceled') throw new Error(d.error||'Üretim başarısız');
-  }
-  throw new Error('Zaman aşımı — lütfen tekrar deneyin');
+document.getElementById('stil').onchange=rebuild;
+
+// Treat all API responses (including image URLs and error strings) as untrusted data.
+function safeImageUrl(value){
+  if(typeof value!=='string'||!value.trim()) throw new Error('Geçersiz görsel adresi.');
+  let url;
+  try{url=new URL(value);}catch{throw new Error('Geçersiz görsel adresi.');}
+  if(url.protocol!=='https:'||url.username||url.password) throw new Error('Güvenli olmayan görsel adresi.');
+  return url.href;
+}
+
+function responseUrls(data){
+  if(!data||typeof data!=='object'||Array.isArray(data)) throw new Error('Geçersiz sunucu yanıtı.');
+  if(data.error) throw new Error(typeof data.error==='string'?data.error.slice(0,300):'Görsel üretimi başarısız.');
+  const raw=Array.isArray(data.urls)?data.urls:[data.urls];
+  if(!raw.length||raw.length>20) throw new Error('Geçersiz görsel sayısı.');
+  return raw.map(safeImageUrl);
+}
+
+function createImage(url,alt){
+  const image=document.createElement('img');
+  image.alt=alt;
+  image.loading='lazy';
+  image.referrerPolicy='no-referrer';
+  image.src=safeImageUrl(url);
+  return image;
+}
+
+function actionButton(className,label,handler){
+  const button=document.createElement('button');
+  button.type='button';
+  button.className=className;
+  button.textContent=label;
+  button.addEventListener('click',handler);
+  return button;
+}
+
+function renderError(grid,message){
+  const box=document.createElement('div');
+  box.className='errbox';
+  const heading=document.createElement('strong');
+  heading.textContent='⚠️ Hata:';
+  box.append(heading,document.createTextNode(' '+String(message).slice(0,300)));
+  grid.replaceChildren(box);
 }
 
 async function generate(){
   const prompt=document.getElementById('prompt').value.trim();
   if(!prompt){alert('Açıklama boş olamaz');return;}
   const fmt=document.getElementById('fmt').value;
+  if(!['9:16','1:1','4:5'].includes(fmt)){alert('Geçersiz görsel formatı.');return;}
   const btn=document.getElementById('gbtn');
+  if(btn.disabled) return;
   const grid=document.getElementById('grid');
   const dot=document.getElementById('dot');
   const stxt=document.getElementById('stxt');
@@ -270,94 +281,103 @@ async function generate(){
   btn.disabled=true;
   btn.innerHTML='<div style="width:16px;height:16px;border:2px solid #0d0c09;border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite"></div>&nbsp;Üretiliyor...';
   dot.className='dot busy'; stxt.textContent='Görsel üretiliyor...';
-  grid.innerHTML=`<div class="lwrap"><div style="font-size:36px">🎨</div><div class="lbar"><div class="lfill"></div></div><div class="ltxt">Flux AI görselinizi hazırlıyor... (15-30 sn)</div></div>`;
+  grid.innerHTML='<div class="lwrap"><div style="font-size:36px">🎨</div><div class="lbar"><div class="lfill"></div></div><div class="ltxt">Flux AI görselinizi hazırlıyor... (15-30 sn)</div></div>';
 
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),120000);
   try{
-    const resp=await fetch('https://api.replicate.com/v1/models/black-forest-labs/flux-schnell/predictions',{
+    const resp=await fetch(WORKER,{
       method:'POST',
-      headers:{
-        'Authorization':`Token ${TOKEN}`,
-        'Content-Type':'application/json'
-      },
-      body:JSON.stringify({
-        input:{
-          prompt,
-          aspect_ratio:fmt,
-          output_format:'webp',
-          output_quality:95,
-          num_outputs:1,
-          go_fast:true
-        }
-      })
+      headers:{'Content-Type':'application/json'},
+      credentials:'omit',
+      referrerPolicy:'no-referrer',
+      redirect:'error',
+      signal:controller.signal,
+      body:JSON.stringify({prompt, aspect_ratio:fmt})
     });
+    if(!resp.ok) throw new Error('Sunucu hatası: '+resp.status);
+    const data=await resp.json();
+    const urls=responseUrls(data);
 
-    if(!resp.ok){
-      const e=await resp.json().catch(()=>({detail:`HTTP ${resp.status}`}));
-      throw new Error(e.detail||e.error||`API Hatası: ${resp.status}`);
-    }
-
-    const pred=await resp.json();
-    let urls=[];
-    if(pred.output){
-      urls=Array.isArray(pred.output)?pred.output:[pred.output];
-    } else {
-      stxt.textContent='İşleniyor...';
-      urls=await poll(pred.id);
-    }
-
-    grid.innerHTML='';
+    grid.replaceChildren();
     urls.forEach((url,i)=>{
       hist.unshift(url); total++;
-      const c=document.createElement('div');
-      c.className='icard';
-      c.innerHTML=`<img src="${url}" alt="Görsel ${i+1}" loading="lazy">
-        <div class="ov">
-          <button class="ovbtn dl" onclick="dlImg(event,'${url}',${total})">⬇ İndir</button>
-          <button class="ovbtn vw" onclick="openModal(event,'${url}')">🔍 Büyüt</button>
-        </div>`;
-      grid.appendChild(c);
+      const n=total;
+      const card=document.createElement('div');
+      card.className='icard';
+      const image=createImage(url,'Görsel '+(i+1));
+      const overlay=document.createElement('div');
+      overlay.className='ov';
+      overlay.append(
+        actionButton('ovbtn dl','⬇ İndir',event=>dlImg(event,url,n)),
+        actionButton('ovbtn vw','🔍 Büyüt',event=>openModal(event,url))
+      );
+      card.append(image,overlay);
+      grid.appendChild(card);
     });
 
-    document.getElementById('cnt').textContent=`Toplam ${total} görsel`;
-    dot.className='dot'; stxt.textContent=`${urls.length} görsel hazır ✓`;
+    document.getElementById('cnt').textContent='Toplam '+total+' görsel';
+    dot.className='dot'; stxt.textContent=urls.length+' görsel hazır ✓';
     updateHist();
 
-  } catch(e){
-    grid.innerHTML=`<div class="errbox">
-      <strong>⚠️ Hata:</strong> ${e.message}<br><br>
-      <span style="color:var(--muted);font-size:12px">
-        Bu uygulamanın GitHub Pages veya bir web sunucusundan açılması gerekiyor.<br>
-        Dosyayı doğrudan (file://) açarsanız CORS hatası alırsınız.
-      </span>
-    </div>`;
+  }catch(e){
+    const message=e&&e.name==='AbortError'?'İstek zaman aşımına uğradı. Sunucuda işlem devam ediyor olabilir.':e&&e.message?e.message:'Görsel üretimi başarısız.';
+    renderError(grid,message);
     dot.className='dot err'; stxt.textContent='Hata';
+  }finally{
+    clearTimeout(timer);
+    btn.disabled=false;
+    btn.innerHTML='<span>✦</span> Görsel Üret';
   }
-
-  btn.disabled=false;
-  btn.innerHTML='<span>✦</span> Görsel Üret';
 }
 
 function updateHist(){
   if(!hist.length) return;
+  hist=hist.slice(0,12);
   document.getElementById('hsec').style.display='flex';
-  document.getElementById('hrow').innerHTML=hist.slice(0,12).map(u=>
-    `<div class="hth" onclick="openModal(event,'${u}')"><img src="${u}" loading="lazy"></div>`
-  ).join('');
+  const row=document.getElementById('hrow');
+  row.replaceChildren();
+  for(const url of hist){
+    const thumbnail=document.createElement('div');
+    thumbnail.className='hth';
+    thumbnail.addEventListener('click',event=>openModal(event,url));
+    thumbnail.appendChild(createImage(url,'Önceki görsel'));
+    row.appendChild(thumbnail);
+  }
 }
 
-function openModal(e,url){e&&e.stopPropagation();document.getElementById('mimg').src=url;document.getElementById('modal').classList.add('open');}
+function openModal(e,url){
+  if(e)e.stopPropagation();
+  const image=document.getElementById('mimg');
+  image.referrerPolicy='no-referrer';
+  image.src=safeImageUrl(url);
+  document.getElementById('modal').classList.add('open');
+}
 function closeModal(){document.getElementById('modal').classList.remove('open');}
 
 async function dlImg(e,url,n){
-  e.stopPropagation();
+  if(e)e.stopPropagation();
+  let imageUrl;
+  try{imageUrl=safeImageUrl(url);}catch{alert('Geçersiz görsel adresi.');return;}
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),30000);
   try{
-    const r=await fetch(url);
+    const r=await fetch(imageUrl,{credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:controller.signal});
+    if(!r.ok) throw new Error('Görsel indirilemedi.');
     const b=await r.blob();
+    const extensions={'image/webp':'webp','image/jpeg':'jpg','image/png':'png','image/gif':'gif','image/avif':'avif'};
+    const ext=extensions[b.type.toLowerCase()];
+    if(!ext||!b.size) throw new Error('Desteklenmeyen görsel dosyası.');
+    const objectUrl=URL.createObjectURL(b);
     const a=document.createElement('a');
-    a.href=URL.createObjectURL(b);
-    a.download=`karline_mobilya_${n}.webp`;
+    a.href=objectUrl;
+    a.download='karline_mobilya_'+n+'.'+ext;
+    a.rel='noopener noreferrer';
     a.click();
-  }catch{window.open(url,'_blank');}
+    setTimeout(()=>URL.revokeObjectURL(objectUrl),1000);
+  }catch{
+    alert('Görsel indirilemedi. Lütfen tekrar deneyin veya büyütülen görseli tarayıcınızdan kaydedin.');
+  }finally{clearTimeout(timer);}
 }
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
