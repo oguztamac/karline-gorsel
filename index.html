@@ -171,7 +171,7 @@ input:checked+.tgls::before{transform:translateX(18px);background:var(--gold);}
 </div>
 <div class="modal" id="modal" onclick="closeModal()">
   <button class="mx" onclick="closeModal()">✕</button>
-  <img id="mimg" src="" alt="">
+  <img id="mimg" alt="">
 </div>
 <script>
 const WORKER = "https://karline-api.oguz-tamac.workers.dev";
@@ -196,7 +196,7 @@ const TMPL={
 function onTur(){
   const t=document.getElementById('tur').value;
   const pc=document.getElementById('presets');
-  pc.innerHTML='';
+  pc.replaceChildren();
   (PRESETS[t]||[]).forEach((p,i)=>{
     const b=document.createElement('button');
     b.className='preset'+(i===0?' on':'');
@@ -223,11 +223,57 @@ function rebuild(){
 
 document.getElementById('stil').onchange=rebuild;
 
+// Treat all API responses (including image URLs and error strings) as untrusted data.
+function safeImageUrl(value){
+  if(typeof value!=='string'||!value.trim()) throw new Error('Geçersiz görsel adresi.');
+  let url;
+  try{url=new URL(value);}catch{throw new Error('Geçersiz görsel adresi.');}
+  if(url.protocol!=='https:'||url.username||url.password) throw new Error('Güvenli olmayan görsel adresi.');
+  return url.href;
+}
+
+function responseUrls(data){
+  if(!data||typeof data!=='object'||Array.isArray(data)) throw new Error('Geçersiz sunucu yanıtı.');
+  if(data.error) throw new Error(typeof data.error==='string'?data.error.slice(0,300):'Görsel üretimi başarısız.');
+  const raw=Array.isArray(data.urls)?data.urls:[data.urls];
+  if(!raw.length||raw.length>20) throw new Error('Geçersiz görsel sayısı.');
+  return raw.map(safeImageUrl);
+}
+
+function createImage(url,alt){
+  const image=document.createElement('img');
+  image.alt=alt;
+  image.loading='lazy';
+  image.referrerPolicy='no-referrer';
+  image.src=safeImageUrl(url);
+  return image;
+}
+
+function actionButton(className,label,handler){
+  const button=document.createElement('button');
+  button.type='button';
+  button.className=className;
+  button.textContent=label;
+  button.addEventListener('click',handler);
+  return button;
+}
+
+function renderError(grid,message){
+  const box=document.createElement('div');
+  box.className='errbox';
+  const heading=document.createElement('strong');
+  heading.textContent='⚠️ Hata:';
+  box.append(heading,document.createTextNode(' '+String(message).slice(0,300)));
+  grid.replaceChildren(box);
+}
+
 async function generate(){
   const prompt=document.getElementById('prompt').value.trim();
   if(!prompt){alert('Açıklama boş olamaz');return;}
   const fmt=document.getElementById('fmt').value;
+  if(!['9:16','1:1','4:5'].includes(fmt)){alert('Geçersiz görsel formatı.');return;}
   const btn=document.getElementById('gbtn');
+  if(btn.disabled) return;
   const grid=document.getElementById('grid');
   const dot=document.getElementById('dot');
   const stxt=document.getElementById('stxt');
@@ -235,68 +281,103 @@ async function generate(){
   btn.disabled=true;
   btn.innerHTML='<div style="width:16px;height:16px;border:2px solid #0d0c09;border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite"></div>&nbsp;Üretiliyor...';
   dot.className='dot busy'; stxt.textContent='Görsel üretiliyor...';
-  grid.innerHTML=`<div class="lwrap"><div style="font-size:36px">🎨</div><div class="lbar"><div class="lfill"></div></div><div class="ltxt">Flux AI görselinizi hazırlıyor... (15-30 sn)</div></div>`;
+  grid.innerHTML='<div class="lwrap"><div style="font-size:36px">🎨</div><div class="lbar"><div class="lfill"></div></div><div class="ltxt">Flux AI görselinizi hazırlıyor... (15-30 sn)</div></div>';
 
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),120000);
   try{
     const resp=await fetch(WORKER,{
       method:'POST',
       headers:{'Content-Type':'application/json'},
+      credentials:'omit',
+      referrerPolicy:'no-referrer',
+      redirect:'error',
+      signal:controller.signal,
       body:JSON.stringify({prompt, aspect_ratio:fmt})
     });
-
-    if(!resp.ok) throw new Error(`Sunucu hatası: ${resp.status}`);
+    if(!resp.ok) throw new Error('Sunucu hatası: '+resp.status);
     const data=await resp.json();
-    if(data.error) throw new Error(data.error);
+    const urls=responseUrls(data);
 
-    const urls=Array.isArray(data.urls)?data.urls:[data.urls];
-
-    grid.innerHTML='';
+    grid.replaceChildren();
     urls.forEach((url,i)=>{
       hist.unshift(url); total++;
-      const c=document.createElement('div');
-      c.className='icard';
-      c.innerHTML=`<img src="${url}" alt="Görsel ${i+1}" crossorigin="anonymous" loading="lazy">
-        <div class="ov">
-          <button class="ovbtn dl" onclick="dlImg(event,'${url}',${total})">⬇ İndir</button>
-          <button class="ovbtn vw" onclick="openModal(event,'${url}')">🔍 Büyüt</button>
-        </div>`;
-      grid.appendChild(c);
+      const n=total;
+      const card=document.createElement('div');
+      card.className='icard';
+      const image=createImage(url,'Görsel '+(i+1));
+      const overlay=document.createElement('div');
+      overlay.className='ov';
+      overlay.append(
+        actionButton('ovbtn dl','⬇ İndir',event=>dlImg(event,url,n)),
+        actionButton('ovbtn vw','🔍 Büyüt',event=>openModal(event,url))
+      );
+      card.append(image,overlay);
+      grid.appendChild(card);
     });
 
-    document.getElementById('cnt').textContent=`Toplam ${total} görsel`;
-    dot.className='dot'; stxt.textContent=`${urls.length} görsel hazır ✓`;
+    document.getElementById('cnt').textContent='Toplam '+total+' görsel';
+    dot.className='dot'; stxt.textContent=urls.length+' görsel hazır ✓';
     updateHist();
 
   }catch(e){
-    grid.innerHTML=`<div class="errbox"><strong>⚠️ Hata:</strong> ${e.message}</div>`;
+    const message=e&&e.name==='AbortError'?'İstek zaman aşımına uğradı. Sunucuda işlem devam ediyor olabilir.':e&&e.message?e.message:'Görsel üretimi başarısız.';
+    renderError(grid,message);
     dot.className='dot err'; stxt.textContent='Hata';
+  }finally{
+    clearTimeout(timer);
+    btn.disabled=false;
+    btn.innerHTML='<span>✦</span> Görsel Üret';
   }
-
-  btn.disabled=false;
-  btn.innerHTML='<span>✦</span> Görsel Üret';
 }
 
 function updateHist(){
   if(!hist.length) return;
+  hist=hist.slice(0,12);
   document.getElementById('hsec').style.display='flex';
-  document.getElementById('hrow').innerHTML=hist.slice(0,12).map(u=>
-    `<div class="hth" onclick="openModal(event,'${u}')"><img src="${u}" loading="lazy"></div>`
-  ).join('');
+  const row=document.getElementById('hrow');
+  row.replaceChildren();
+  for(const url of hist){
+    const thumbnail=document.createElement('div');
+    thumbnail.className='hth';
+    thumbnail.addEventListener('click',event=>openModal(event,url));
+    thumbnail.appendChild(createImage(url,'Önceki görsel'));
+    row.appendChild(thumbnail);
+  }
 }
 
-function openModal(e,url){e&&e.stopPropagation();document.getElementById('mimg').src=url;document.getElementById('modal').classList.add('open');}
+function openModal(e,url){
+  if(e)e.stopPropagation();
+  const image=document.getElementById('mimg');
+  image.referrerPolicy='no-referrer';
+  image.src=safeImageUrl(url);
+  document.getElementById('modal').classList.add('open');
+}
 function closeModal(){document.getElementById('modal').classList.remove('open');}
 
 async function dlImg(e,url,n){
-  e.stopPropagation();
+  if(e)e.stopPropagation();
+  let imageUrl;
+  try{imageUrl=safeImageUrl(url);}catch{alert('Geçersiz görsel adresi.');return;}
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),30000);
   try{
-    const r=await fetch(url);
+    const r=await fetch(imageUrl,{credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:controller.signal});
+    if(!r.ok) throw new Error('Görsel indirilemedi.');
     const b=await r.blob();
+    const extensions={'image/webp':'webp','image/jpeg':'jpg','image/png':'png','image/gif':'gif','image/avif':'avif'};
+    const ext=extensions[b.type.toLowerCase()];
+    if(!ext||!b.size) throw new Error('Desteklenmeyen görsel dosyası.');
+    const objectUrl=URL.createObjectURL(b);
     const a=document.createElement('a');
-    a.href=URL.createObjectURL(b);
-    a.download=`karline_mobilya_${n}.webp`;
+    a.href=objectUrl;
+    a.download='karline_mobilya_'+n+'.'+ext;
+    a.rel='noopener noreferrer';
     a.click();
-  }catch{window.open(url,'_blank');}
+    setTimeout(()=>URL.revokeObjectURL(objectUrl),1000);
+  }catch{
+    alert('Görsel indirilemedi. Lütfen tekrar deneyin veya büyütülen görseli tarayıcınızdan kaydedin.');
+  }finally{clearTimeout(timer);}
 }
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
